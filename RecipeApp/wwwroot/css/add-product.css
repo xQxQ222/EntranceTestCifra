@@ -1,0 +1,14 @@
+﻿#productCharact {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 10px;
+}
+    #productCharact th, #ingredientsTable td {
+        padding: 6px;
+        text-align: left;
+    }
+
+.modal-body{
+    padding: 15px;
+    display: grid;
+}

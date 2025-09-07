@@ -1,19 +1,23 @@
-﻿using RecipeApp.Models;
+﻿using AutoMapper;
+using RecipeApp.Dto;
+using RecipeApp.Models;
 
 namespace RecipeApp.Service
 {
     public class ProductService : IProductService
     {
         private readonly RecipeDbContext recipeDbContext;
+        private readonly IMapper mapper;
 
-        public ProductService(RecipeDbContext recipeDbContext)
+        public ProductService(RecipeDbContext recipeDbContext, IMapper mapper)
         {
             this.recipeDbContext = recipeDbContext;
+            this.mapper = mapper;
         }
 
-        public Product AddProduct(Product product)
+        public Product AddProduct(ProductDto product)
         {
-            var res = recipeDbContext.Products.Add(product);
+            var res = recipeDbContext.Products.Add(mapper.Map<Product>(product));
             recipeDbContext.SaveChanges();
             return res.Entity;
         }

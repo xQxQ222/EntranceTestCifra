@@ -8,27 +8,26 @@
     ViewData["Title"] = "Рецепты";
     var recipes = recipeService.GetAllRecipes();
 }
-<link rel="stylesheet" href="~/css/recipes-page.css">
-<link rel="stylesheet" href="~/css//site.css" />
+<link rel="stylesheet" href="~/css/site.css" />
 <link rel="stylesheet" href="~/css/custom-button.css" />
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-
+<link rel="stylesheet" href="~/css/cards.css" />
 
 <div class="page-title">
     <h3>Рецепты</h3>
 </div>
 <div class="centred-div">
-    <div class="custom-button">
+    <customButton id="addRecipe">
         <span>Добавить рецепт</span>
-    </div>
+    </customButton>
 </div>
 
+@await Html.PartialAsync("_AddRecipe")
 <div class="recipes-container">
     @foreach (var recipe in recipes)
     {
         var ingredients = ingredientsService.GetRecipeIngredients(recipe.Id);
 
-        <div class="recipe-card">
+        <div class="card">
             <h2>@recipe.Name</h2>
             <h4>Ингредиенты:</h4>
             <ul>
@@ -41,3 +40,8 @@
         </div>
     }
 </div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="~/js/modal-opener.js"></script>
+}

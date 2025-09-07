@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace RecipeApp.Pages
 {
-    public class Index1Model : PageModel
+    public class ProductsViewModel : PageModel
     {
         public void OnGet()
         {

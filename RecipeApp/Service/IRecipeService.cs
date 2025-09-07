@@ -1,10 +1,11 @@
-﻿using RecipeApp.Models;
+﻿using RecipeApp.Dto;
+using RecipeApp.Models;
 
 namespace RecipeApp.Service
 {
     public interface IRecipeService
     {
-        Recipe AddNewRecipe(Recipe recipe);
+        Recipe AddNewRecipe(RecipeDto recipe);
         Recipe UpdateRecipe(Recipe recipe);
         void DeleteRecipe(int recipeId);
 

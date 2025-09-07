@@ -1,10 +1,11 @@
-﻿using RecipeApp.Models;
+﻿using RecipeApp.Dto;
+using RecipeApp.Models;
 
 namespace RecipeApp.Service
 {
     public interface IProductService
     {
-        Product AddProduct(Product product);
+        Product AddProduct(ProductDto product);
         Product UpdateProduct(Product product);
         Product GetProduct(int productId);
         void DeleteProduct(int productId);

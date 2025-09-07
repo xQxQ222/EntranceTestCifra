@@ -1,0 +1,90 @@
+﻿@using RecipeApp.Models;
+@using RecipeApp.Service
+@inject IMeasurentService measurentService;
+@inject IProductService productService;
+
+<link rel="stylesheet" href="~/css/add-recipe.css" />
+<link rel="stylesheet" href="~/css/modal.css" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="~/js/recipe-adding.js"></script>
+<div class="modal fade" id="addRecipeModal" tabindex="-1" role="dialog" aria-labelledby="modal1Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modal1Label">Добавление нового рецепта</h5>
+
+            </div>
+            <div class="modal-body">
+
+                @{
+                    var products = productService.GetAllProducts();
+                    var measureTypes = measurentService.GetMeasurentTypes();
+                }
+
+                <h2>Добавить рецепт</h2>
+
+                <div class="name-input">
+                    <input type="text" name="Name" placeholder="Введите название рецепта" required />
+                </div>
+                <div>
+                    <span>Описание</span>
+                    <textarea name="Description" rows="3" required></textarea>
+                </div>
+
+                <h3>Ингредиенты</h3>
+                <table id="ingredientsTable">
+                    <thead>
+                        <tr>
+                            <th>Продукт</th>
+                            <th>Ед. измерения</th>
+                            <th>Количество</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+                <div class="action-buttons">
+                    <customButton id="addIngredientBtn">
+                        <span>Добавить ингредиент</span>
+                    </customButton>
+
+                    <customButton id="saveRecipe">
+                        <span>Сохранить</span>
+                    </customButton>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+<script id="ingredientRowTemplate" type="text/template">
+    <tr>
+        <td>
+            <select name="Ingredients[#index#].ProductId">
+                @foreach (var p in products)
+                {
+                        <option value="@p.Id">@p.Name</option>
+                }
+            </select>
+        </td>
+        <td>
+            <select name="Ingredients[#index#].MeasurentTypeId">
+                @foreach (var m in measureTypes)
+                {
+                        <option value="@m.Id">@m.Name</option>
+                }
+            </select>
+        </td>
+        <td>
+            <input type="number" name="Ingredients[#index#].ProductQuantity" value="1" min="1" />
+        </td>
+        <td>
+            <button type="button" class="deleteIngredientBtn">Удалить</button>
+        </td>
+    </tr>
+</script>
+
+

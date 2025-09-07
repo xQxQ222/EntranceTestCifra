@@ -13,7 +13,7 @@ public partial class Ingredient
 
     public int MeasurentTypeId { get; set; }
 
-    public int ProductQuantity { get; set; }
+    public float ProductQuantity { get; set; }
 
     public virtual MeasurentType MeasurentType { get; set; } = null!;
 

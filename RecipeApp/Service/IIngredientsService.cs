@@ -1,10 +1,11 @@
-﻿using RecipeApp.Models;
+﻿using RecipeApp.Dto;
+using RecipeApp.Models;
 
 namespace RecipeApp.Service
 {
     public interface IIngredientsService
     {
-        Ingredient AddIngredient(Ingredient ingredient);
+        Ingredient AddIngredient(IngredientDto ingredient);
 
         Ingredient UpdateIngredient(Ingredient ingredient);
 
