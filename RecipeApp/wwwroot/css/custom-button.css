@@ -1,0 +1,22 @@
+﻿.custom-button{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #444444;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.custom-button span{
+    font-size: 16px;
+    font-weight: 500;
+    padding: 10px;
+}
+
+.centred-div{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 100%;
+}
