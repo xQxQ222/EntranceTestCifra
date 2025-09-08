@@ -1,0 +1,45 @@
+﻿<link rel="stylesheet" href="~/css/modal.css" />
+<link rel="stylesheet" href="~/css/add-product.css" />
+
+<div class="modal fade" id="addProductModal" tabindex="-1" role="dialog" aria-labelledby="modal1Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modal1Label">Добавление нового продукта</h5>
+            </div>
+
+            
+            <div class="modal-body">
+                <div class="name-input">
+                    <input type="text" name="Name" placeholder="Введите название продукта" required />
+                </div>
+
+                <table id="productCharact">
+                    <tr>
+                        <td>Калории</td>
+                        <td><input type="number"></td>
+                    </tr>
+                    <tr>
+                        <td>Белки</td>
+                        <td><input type="number" /></td>
+                    </tr>
+                    <tr>
+                        <td>Жиры</td>
+                        <td><input type="number" /></td>
+                    </tr>
+                    <tr>
+                        <td>Углеводы</td>
+                        <td><input type="number" /></td>
+                    </tr>
+                </table>
+                <div class="action-buttons">
+                    <customButton id="saveRecipe">
+                        <span>Сохранить</span>
+                    </customButton>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>

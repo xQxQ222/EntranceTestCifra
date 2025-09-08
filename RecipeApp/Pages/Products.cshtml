@@ -1,0 +1,42 @@
+﻿@page
+@using RecipeApp.Service
+@model RecipeApp.Pages.ProductsViewModel
+@inject IProductService productService;
+@{
+    var products = productService.GetAllProducts();
+}
+<link rel="stylesheet" href="~/css/site.css" />
+<link rel="stylesheet" href="~/css/custom-button.css" />
+<link rel="stylesheet" href="~/css/cards.css" />
+
+<div class="page-title">
+    <h3>Продукты</h3>
+</div>
+<div class="centred-div">
+    <customButton id="addProduct">
+        <span>Добавить продукт</span>
+    </customButton>
+</div>
+
+@await Html.PartialAsync("_AddProduct")
+
+<div class="products-container">
+    @foreach (var product in products)
+    {
+        <div class="card">
+            <h2>@product.Name</h2>
+            <h4>КБЖУ:</h4>
+            <ul>
+                <li>Калории: @product.Calories / 100гр.</li>
+                <li>Белки: @product.Protein / 100гр.</li>
+                <li>Жиры: @product.Fat / 100гр.</li>
+                <li>Углеводы: @product.Carbs / 100гр.</li>
+            </ul>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="~/js/modal-opener.js"></script>
+}

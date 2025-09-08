@@ -1,0 +1,47 @@
+﻿@page
+@using RecipeApp.Service
+@model IndexModel
+@inject IRecipeService recipeService;
+@inject IIngredientsService ingredientsService;
+@inject IProductService productService;
+@{
+    ViewData["Title"] = "Рецепты";
+    var recipes = recipeService.GetAllRecipes();
+}
+<link rel="stylesheet" href="~/css/site.css" />
+<link rel="stylesheet" href="~/css/custom-button.css" />
+<link rel="stylesheet" href="~/css/cards.css" />
+
+<div class="page-title">
+    <h3>Рецепты</h3>
+</div>
+<div class="centred-div">
+    <customButton id="addRecipe">
+        <span>Добавить рецепт</span>
+    </customButton>
+</div>
+
+@await Html.PartialAsync("_AddRecipe")
+<div class="recipes-container">
+    @foreach (var recipe in recipes)
+    {
+        var ingredients = ingredientsService.GetRecipeIngredients(recipe.Id);
+
+        <div class="card">
+            <h2>@recipe.Name</h2>
+            <h4>Ингредиенты:</h4>
+            <ul>
+                @foreach (var ingredient in ingredients)
+                {
+                    var product = productService.GetProduct(ingredient.ProductId);
+                    <li>@product.Name</li>
+                }
+            </ul>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="~/js/modal-opener.js"></script>
+}
